@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>Del terreno al hogar</title>
+<meta name="description" content="Portafolio inmobiliario: un condominio en Cañete y una casa hogar.">
+<style>
+  :root {
+    --bg: #14110d;
+    --bg-2: #1c1812;
+    --paper: #f3ead8;
+    --ink: #e9e0cd;
+    --muted: #a99f8c;
+    --line: rgba(243, 234, 216, .16);
+    --amber: #e0a043;
+    --amber-soft: rgba(224, 160, 67, .18);
+    --green: #8fae7c;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; margin: 0; letter-spacing: -.01em; }
+  p { margin: 0; }
+  a { color: inherit; }
+  .wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+  .kicker { font: 600 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--amber); }
+  .tag { display: inline-block; font: 600 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase;
+         padding: 6px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+  .tag.ok { color: var(--green); border-color: rgba(143,174,124,.45); }
+  .tag.idea { color: var(--amber); border-color: rgba(224,160,67,.5); }
+
+  /* barra superior */
+  .top { position: fixed; inset: 0 0 auto 0; z-index: 20; backdrop-filter: blur(10px);
+         background: rgba(20,17,13,.72); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 52px; }
+  .top b { font: 600 15px var(--serif); }
+  .top nav { display: flex; gap: 18px; }
+  .top nav a { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .top nav a:hover { color: var(--paper); }
+  @media (max-width: 640px) { .top nav a:nth-child(n+4) { display: none; } .top nav { gap: 14px; } }
+
+  /* portada */
+  .hero { min-height: 100svh; display: grid; align-content: center; padding: 96px 0 64px; position: relative; overflow: hidden;
+          background: radial-gradient(900px 500px at 78% 30%, rgba(224,160,67,.16), transparent 70%); }
+  .hero h1 { font-size: clamp(42px, 8vw, 92px); margin: 18px 0 22px; max-width: 12ch; }
+  .hero h1 em { font-style: italic; color: var(--amber); }
+  .hero p.lead { font-size: clamp(18px, 2.2vw, 22px); color: var(--muted); max-width: 46ch; }
+  .cue { margin-top: 44px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  .cue i { width: 1px; height: 38px; background: linear-gradient(var(--amber), transparent); animation: drop 2s ease-in-out infinite; }
+  @keyframes drop { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+  .hero-art { position: absolute; right: -4vw; bottom: 6vh; width: min(520px, 60vw); opacity: .5; pointer-events: none; }
+  @media (max-width: 760px) { .hero-art { opacity: .22; width: 90vw; bottom: 2vh; } }
+
+  section.block { padding: 96px 0; }
+  .sec-head { margin-bottom: 40px; max-width: 60ch; }
+  .sec-head h2 { font-size: clamp(30px, 5vw, 52px); margin: 14px 0 14px; }
+  .sec-head p { color: var(--muted); }
+
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pillar { padding: 26px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); }
+  .pillar .n { font: 600 13px var(--sans); color: var(--amber); letter-spacing: .1em; }
+  .pillar h3 { font-size: 24px; margin: 12px 0 10px; }
+  .pillar p { color: var(--muted); font-size: 15.5px; }
+  @media (max-width: 760px) { .pillars { grid-template-columns: 1fr; } }
+
+  /* escena del terreno (scroll) */
+  .scene { position: relative; height: 480vh; }
+  .stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-rows: auto 1fr auto; padding: 68px 0 20px; overflow: hidden; }
+  .stage-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; }
+  .stage-head h2 { font-size: clamp(24px, 4vw, 40px); }
+  .progress { height: 2px; background: var(--line); margin-top: 12px; }
+  .progress i { display: block; height: 100%; width: 0; background: var(--amber); }
+  .canvas { position: relative; min-height: 0; container-type: size; width: min(1080px, 100% - 32px); margin-inline: auto; }
+  .plano { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(100cqw, 100cqh * 1.2807); aspect-ratio: 3650 / 2850; }
+  .plano img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 6px; }
+  .plano .hl { position: absolute; left: 18.3%; top: 52.7%; width: 66.2%; height: 22%; border: 2px solid var(--amber);
+               background: rgba(224,160,67,.10); border-radius: 3px; opacity: 0; }
+  svg.vec { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .vec .outline { fill: rgba(224,160,67,.0); stroke: var(--amber); stroke-width: 2.6; stroke-linejoin: round; }
+  .vec .lot { fill: rgba(143,174,124,.20); stroke: rgba(143,174,124,.85); stroke-width: 1.2; opacity: 0; }
+  .vec .lot.common { fill: rgba(224,160,67,.30); stroke: var(--amber); }
+  .vec .road { fill: rgba(243,234,216,.07); stroke: none; opacity: 0; }
+  .vec .axis { stroke: rgba(243,234,216,.45); stroke-width: 1.4; stroke-dasharray: 10 8; opacity: 0; }
+  .vec text { font: 600 17px var(--sans); fill: var(--paper); opacity: 0; }
+  .vec text.big { font: 600 22px var(--serif); fill: var(--amber); }
+  .steps { position: relative; min-height: 124px; }
+  .step { position: absolute; inset: 0; opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .4s; pointer-events: none; }
+  .step.on { opacity: 1; transform: none; }
+  .step h3 { font-size: clamp(20px, 3vw, 28px); margin: 8px 0 6px; }
+  .step p { color: var(--muted); font-size: 15.5px; max-width: 70ch; }
+  @media (max-width: 640px) { .steps { min-height: 190px; } .step p { font-size: 14.5px; } .stage { padding-top: 62px; } }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .legend b { color: var(--paper); font-weight: 600; }
+  .scene.static { height: auto; }
+  .scene.static .stage { position: static; height: auto; }
+  .scene.static .canvas { height: 56vh; }
+  .scene.static .stage { padding-top: 68px; }
+  .scene.static .steps { min-height: 0; display: grid; gap: 14px; }
+  .scene.static .step { position: static; opacity: 1; transform: none; }
+  .note { font-size: 13px; color: var(--muted); border-left: 2px solid var(--amber); padding: 2px 0 2px 12px; margin-top: 18px; max-width: 70ch; }
+
+  /* portafolio */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card { padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); display: grid; gap: 12px; align-content: start; }
+  .card.main { border-color: rgba(224,160,67,.5); background: linear-gradient(160deg, rgba(224,160,67,.10), var(--bg-2) 60%); }
+  .card .where { font: 600 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .card h3 { font-size: 26px; }
+  .card p { color: var(--muted); font-size: 15.5px; }
+  .card .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* casa hogar */
+  .hogar { background: linear-gradient(var(--bg), #1a150f 40%, var(--bg)); }
+  .qs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+  .q { padding: 24px; border-radius: 14px; border: 1px dashed rgba(224,160,67,.45); }
+  .q h3 { font-size: 22px; margin: 10px 0 8px; }
+  .q p { color: var(--muted); font-size: 15.5px; }
+  @media (max-width: 760px) { .qs { grid-template-columns: 1fr; } }
+  .quote { font: italic 500 clamp(22px, 3.6vw, 34px)/1.3 var(--serif); max-width: 28ch; margin: 56px 0 0; color: var(--paper); }
+  .quote small { display: block; font: 400 14px var(--sans); font-style: normal; color: var(--muted); margin-top: 12px; }
+
+  /* mensajes (videos) */
+  .reel { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 16px 20px;
+          margin-inline: calc(50% - 50vw); padding-inline: max(16px, calc(50vw - 540px)); scrollbar-width: thin; }
+  .clip { flex: 0 0 min(270px, 70vw); scroll-snap-align: center; }
+  .clip video { width: 100%; aspect-ratio: 9 / 16; display: block; border-radius: 14px; background: #000; border: 1px solid var(--line); }
+  .clip h3 { font: 600 17px var(--serif); margin: 12px 0 2px; }
+  .clip span { font-size: 13px; color: var(--muted); }
+
+  footer { padding: 64px 0 80px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer .wrap { display: grid; gap: 10px; }
+  footer b { color: var(--paper); font-family: var(--serif); font-size: 20px; font-weight: 600; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .cue i { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <b>Del terreno al hogar</b>
+    <nav aria-label="Secciones">
+      <a href="#idea">Idea</a>
+      <a href="#canete">Cañete</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#hogar">Casa hogar</a>
+      <a href="#mensajes">Mensajes</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- PORTADA -->
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <span class="kicker">Portafolio inmobiliario · Alex Salazar Barros</span>
+      <h1>Del terreno <em>al hogar</em></h1>
+      <p class="lead">Inversión inmobiliaria con un propósito: un condominio en Cañete y, dentro de esa visión, una casa hogar.</p>
+      <div class="cue"><i></i> Desliza para recorrerlo</div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 520 320" fill="none" stroke="#e0a043" stroke-width="1.6" aria-hidden="true">
+      <path d="M20 290H500M60 290V150L160 90L260 150V290M260 290V120L370 50L480 120V290"/>
+      <path d="M110 290V210H160V290M310 290V200H360V290M400 290V200H440V290" opacity=".7"/>
+      <path d="M160 90V60M370 50V20" opacity=".6"/>
+    </svg>
+  </section>
+
+  <!-- IDEA -->
+  <section class="block" id="idea">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">La idea</span>
+        <h2>Tres piezas, un mismo camino</h2>
+        <p>Las propiedades que ya existen sostienen el proyecto. El terreno de Cañete lo hace crecer. La casa hogar le da sentido.</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar reveal"><span class="n">01</span><h3>Inversión</h3><p>Un portafolio de inmuebles en Lima y Cañete: renta, terrenos y obra en marcha. Es la base financiera.</p></article>
+        <article class="pillar reveal"><span class="n">02</span><h3>Condominio</h3><p>Un terreno de 0.87 ha en Quilmana, Cañete, pensado como condominio con vía interna, lotes y áreas comunes.</p></article>
+        <article class="pillar reveal"><span class="n">03</span><h3>Casa hogar</h3><p>Un espacio de acogida dentro o junto al condominio, sostenido por el propio proyecto. Hoy es una idea por definir.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAÑETE · ESCENA CON SCROLL -->
+  <section class="scene" id="canete" aria-label="El terreno de Cañete">
+    <div class="stage">
+      <div class="wrap" style="width:min(1080px,100% - 32px);margin-inline:auto;align-self:start">
+        <div class="stage-head">
+          <div><span class="kicker">Cañete · Quilmana</span><h2>Un terreno, un esquema</h2></div>
+          <span class="tag idea">Proyecto en idea</span>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+      </div>
+
+      <div class="canvas">
+        <div class="plano" id="plano">
+          <img src="media/img/plano_cañete_oscuro.jpg" alt="Plano perimétrico e independización del Sublote 1, Quilmana, Cañete" width="1400" height="1093">
+          <div class="hl" id="hl"></div>
+        </div>
+        <svg class="vec" id="vec" viewBox="0 0 1020 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Esquema conceptual del terreno con vía interna y lotes">
+          <path class="outline" id="outline" d="M46 263 L895 192 Q926 112 970 32 L50 97 Z"/>
+          <g id="road"></g>
+          <g id="lots"></g>
+          <g id="dims">
+            <text class="big" id="t-name" x="50" y="22">SUBLOTE 1 · 0.87 ha</text>
+            <text id="t-bottom" x="470" y="254" text-anchor="middle" transform="rotate(-4.6 470 254)">213.00 m</text>
+            <text id="t-top" x="510" y="50" text-anchor="middle" transform="rotate(-4 510 50)">230.69 m</text>
+            <text id="t-left" x="30" y="180" text-anchor="middle" transform="rotate(-90 30 180)">41.50 m</text>
+            <text id="t-right" x="982" y="126">46 m</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="wrap steps-wrap" style="width:min(1080px,100% - 32px);margin-inline:auto">
+        <div class="steps" id="steps">
+          <div class="step on" data-s="0">
+            <span class="kicker">1 · Dónde está</span>
+            <h3>Roldán Bajo, distrito de Quilmana, provincia de Cañete</h3>
+            <p>El plano perimétrico y de independización ubica el Sublote 1 dentro de un lote mayor. Es el punto de partida de todo.</p>
+          </div>
+          <div class="step" data-s="1">
+            <span class="kicker">2 · Qué mide · dato del plano</span>
+            <h3>0.87 hectáreas y 531.19 m de perímetro</h3>
+            <p>Cuatro vértices con coordenadas UTM. Frente largo de 213 m y fondo de unos 41 m: una forma alargada, ideal para una vía central con lotes a cada lado.</p>
+          </div>
+          <div class="step" data-s="2">
+            <span class="kicker">3 · Esquema conceptual · supuesto</span>
+            <h3>Una vía interna y <span id="n-lots">20</span> lotes de unos <span id="a-lots">300</span> m²</h3>
+            <p>Dos hileras de lotes frente a una vía de 8 m. Es un dibujo para pensar el proyecto, no un diseño aprobado ni un plano de lotización.</p>
+          </div>
+          <div class="step" data-s="3">
+            <span class="kicker">4 · La razón de fondo · hipótesis</span>
+            <h3>Áreas comunes y un lugar para la casa hogar</h3>
+            <p>Los lotes del extremo se reservan para áreas comunes y el espacio de acogida. Cuántos y dónde se definirá con el diseño y la normativa.</p>
+          </div>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><b style="color:var(--amber)">■</b> Sublote 1 (plano)</span>
+          <span><b style="color:var(--green)">■</b> Lotes (esquema)</span>
+          <span><b style="color:var(--amber)">▨</b> Áreas comunes / casa hogar (hipótesis)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTAFOLIO -->
+  <section class="block" id="portafolio">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">El portafolio</span>
+        <h2>Lo que ya existe</h2>
+        <p>Cinco propiedades en distintas etapas. Es un resumen: sin montos, sin datos legales y sin nombres de terceros.</p>
+      </div>
+      <div class="cards">
+        <article class="card main reveal">
+          <span class="where">Cañete · Quilmana</span><h3>Terreno de 0.87 ha</h3>
+          <p>El corazón de la idea: base del condominio y de la casa hogar.</p>
+          <div class="row"><span class="tag idea">Proyecto en idea</span><span class="tag">Terreno</span></div>
+        </article>
+        <article class="card reveal">
+          <span class="where">Chorrillos</span><h3>Predio urbano</h3>
+          <p>Terreno en zona consolidada. Se evalúa su uso y su zonificación.</p>
+          <div class="row"><span class="tag idea">En evaluación</span><span class="tag">Terreno</span></div>
+        </article>
+        <article class="card reveal">
+          <span class="where">Breña</span><h3>Vivienda en renta</h3>
+          <p>Inmueble que ya genera ingreso por alquiler.</p>
+          <div class="row"><span class="tag ok">Generando renta</span><span class="tag">Vivienda</span></div>
+        </article>
+        <article class="card reveal">
+          <span class="where">Santa Elena</span><h3>Obra en marcha</h3>
+          <p>Construcción con trámite municipal y control de pagos de obra.</p>
+          <div class="row"><span class="tag idea">En construcción</span><span class="tag">Obra</span></div>
+        </article>
+        <article class="card reveal">
+          <span class="where">Miraflores</span><h3>Inmueble familiar</h3>
+          <p>Propiedad familiar en proceso de regularización de sus documentos.</p>
+          <div class="row"><span class="tag idea">En regularización</span><span class="tag">Vivienda</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASA HOGAR -->
+  <section class="block hogar" id="hogar">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Casa hogar</span>
+        <h2>Una idea todavía por construir</h2>
+        <p>Que parte del valor que genere el condominio sostenga un espacio de acogida. Aún está en etapa de concepto: estas son las tres preguntas que hay que responder.</p>
+      </div>
+      <div class="qs">
+        <article class="q reveal"><span class="tag idea">Por definir</span><h3>¿A quién acoge?</h3><p>Niños, adultos mayores u otras personas. De esa respuesta dependen el tamaño, el diseño y los permisos.</p></article>
+        <article class="q reveal"><span class="tag idea">Por definir</span><h3>¿Cómo se sostiene?</h3><p>Hipótesis: aporte del condominio, donaciones y alianzas. Hay que calcularlo con números reales.</p></article>
+        <article class="q reveal"><span class="tag idea">Por definir</span><h3>¿Quién la opera?</h3><p>Una asociación o una organización aliada. Es una decisión de gobierno, no solo de obra.</p></article>
+      </div>
+      <p class="quote reveal">Un terreno se convierte en hogar cuando alguien más lo habita.<small>Idea guía del proyecto</small></p>
+    </div>
+  </section>
+
+  <!-- MENSAJES -->
+  <section class="block" id="mensajes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Mensajes</span>
+        <h2>Lo que le da alma al proyecto</h2>
+        <p>Seis reflexiones breves en video, con ilustraciones de siluetas. Toca para reproducir.</p>
+      </div>
+    </div>
+    <div class="reel" id="reel">
+      <figure class="clip" style="margin:0"><video controls preload="none" playsinline poster="media/posters/1A.jpg" src="media/videos/1A.mp4"></video><h3>El dolor nos moldea</h3><span>0:58</span></figure>
+      <figure class="clip" style="margin:0"><video controls preload="none" playsinline poster="media/posters/1B.jpg" src="media/videos/1B.mp4"></video><h3>Los tres miedos del ego</h3><span>1:35</span></figure>
+      <figure class="clip" style="margin:0"><video controls preload="none" playsinline poster="media/posters/1C.jpg" src="media/videos/1C.mp4"></video><h3>Hasta el rostro cambia</h3><span>0:51</span></figure>
+      <figure class="clip" style="margin:0"><video controls preload="none" playsinline poster="media/posters/2A.jpg" src="media/videos/2A.mp4"></video><h3>No existe la casualidad</h3><span>0:31</span></figure>
+      <figure class="clip" style="margin:0"><video controls preload="none" playsinline poster="media/posters/2B.jpg" src="media/videos/2B.mp4"></video><h3>El escándalo de la gracia</h3><span>1:13</span></figure>
+      <figure class="clip" style="margin:0"><video controls preload="none" playsinline poster="media/posters/2C.jpg" src="media/videos/2C.mp4"></video><h3>¿Dónde está tu tesoro?</h3><span>1:45</span></figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Del terreno al hogar</b>
+    <p>Los esquemas de esta página son conceptuales. No constituyen un proyecto aprobado, una lotización ni una oferta de venta. Las medidas del Sublote 1 provienen del plano perimétrico e independización (proyecto 2022).</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const sm = (x, a, b) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+
+  /* ---------- geometría del Sublote 1 (vértices del cuadro técnico, en px del viewBox) ---------- */
+  const P1 = [46, 263], P2 = [895, 192], P3 = [50, 97], P4 = [970, 32];
+  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  const pt = (u, t) => lerp(lerp(P1, P2, u), lerp(P3, P4, u), t);
+  const poly = (u0, u1, t0, t1) => [pt(u0, t0), pt(u1, t0), pt(u1, t1), pt(u0, t1)].map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
+
+  const roadG = $('#road'), lotsG = $('#lots');
+  const road = mk('polygon', { class: 'road', points: poly(0, 1, .40, .60) }, roadG);
+  const axis = mk('line', { class: 'axis', x1: pt(0, .5)[0], y1: pt(0, .5)[1], x2: pt(1, .5)[0], y2: pt(1, .5)[1] }, roadG);
+
+  const COLS = 10, lots = [];
+  for (let i = 0; i < COLS; i++) {
+    const u0 = .02 + i * .096, u1 = u0 + .086;
+    [[.04, .40], [.60, .96]].forEach(([t0, t1], row) => {
+      const el = mk('polygon', { class: 'lot', points: poly(u0, u1, t0, t1) }, lotsG);
+      lots.push({ el, order: i * 2 + row, common: row === 1 && i >= COLS - 3 });
+    });
+  }
+  // 0.87 ha = 8,700 m² sobre 213 × 41.5 m aprox.; cada lote ocupa .086 × .36 del rectángulo
+  const lotArea = Math.round((213 * .086) * (41.5 * .36) / 10) * 10;
+  $('#n-lots').textContent = lots.length;
+  $('#a-lots').textContent = lotArea;
+
+  const outline = $('#outline'), len = outline.getTotalLength();
+  outline.style.strokeDasharray = len; outline.style.strokeDashoffset = len;
+
+  /* ---------- escena ligada al scroll ---------- */
+  const scene = $('#canete'), plano = $('#plano'), hl = $('#hl'), bar = $('#bar');
+  const dims = ['#t-name', '#t-bottom', '#t-top', '#t-left', '#t-right'].map(s => $(s));
+  const steps = [...document.querySelectorAll('.step')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let last = -1;
+
+  const render = p => {
+    plano.style.opacity = 1 - sm(p, .16, .28);
+    hl.style.opacity = sm(p, .04, .10) * (1 - sm(p, .13, .20));
+    outline.style.strokeDashoffset = len * (1 - sm(p, .30, .48));
+    outline.style.fill = `rgba(224,160,67,${(.10 * sm(p, .46, .54)).toFixed(3)})`;
+    dims.forEach((t, i) => t.style.opacity = sm(p, .42 + i * .012, .52 + i * .012));
+    road.style.opacity = sm(p, .56, .63); axis.style.opacity = sm(p, .60, .67);
+    lots.forEach(l => {
+      const a = .62 + (l.order / lots.length) * .18;
+      l.el.style.opacity = sm(p, a, a + .05);
+      l.el.classList.toggle('common', l.common && p > .86);
+    });
+    bar.style.width = (p * 100).toFixed(1) + '%';
+    const s = p < .22 ? 0 : p < .54 ? 1 : p < .84 ? 2 : 3;
+    if (s !== last) { steps.forEach((el, i) => el.classList.toggle('on', i === s)); last = s; }
+  };
+
+  if (reduced) { scene.classList.add('static'); plano.style.display = 'none'; hl.style.display = 'none'; render(1); }
+  else {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        const r = scene.getBoundingClientRect();
+        render(clamp(-r.top / (r.height - innerHeight)));
+        ticking = false;
+      });
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    render(0); onScroll();
+  }
+
+  /* ---------- aparición de tarjetas ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- un solo video a la vez ---------- */
+  const vids = [...document.querySelectorAll('#reel video')];
+  vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => o !== v && o.pause())));
+})();
+</script>
+</body>
+</html>
